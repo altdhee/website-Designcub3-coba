@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #00142F;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0F294A;
+  --color-light-on-primary-container: #7A91B7;
+  --color-light-secondary: #565F6E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D8E0F2;
+  --color-light-on-secondary-container: #5B6373;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-low: #F5F3F6;
+  --color-light-surface-container: #EFEDF1;
+  --color-light-surface-container-high: #E9E7EB;
+  --color-light-on-surface: #1B1B1E;
+  --color-light-on-surface-variant: #44474E;
+  --color-light-outline: #74777F;
+  --color-light-outline-variant: #C4C6CF;
+  --color-light-inverse-surface: #2F3033;
+  --color-light-inverse-on-surface: #F2F0F3;
+  --color-light-inverse-primary: #B0C8F1;
+  --color-light-error: #BA1A1A;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-surface);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes dc3-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-dc3-enter {
+  animation: dc3-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
