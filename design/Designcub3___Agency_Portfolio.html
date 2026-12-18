@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Designcub3 — Creative Digital Agency</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="ad0d9f7f3b3d494c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -152,11 +152,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.015); }
+    }
+    @keyframes heroOrbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes heroFadeUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-hero-float {
+      animation: heroFloat 5s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-hero-orbit {
+      animation: heroOrbitSlow 28s linear infinite;
+      will-change: transform;
+    }
+    .animate-hero-enter {
+      animation: heroFadeUp 650ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .animate-hero-enter-delay {
+      animation: heroFadeUp 650ms cubic-bezier(0.2, 0, 0, 1) 140ms both;
+    }
+    .hero-tilt-stage {
+      perspective: 1000px;
+    }
+    .hero-tilt-card {
+      transition: transform 200ms ease-out;
+      transform-style: preserve-3d;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-float,
+      .animate-hero-orbit,
+      .animate-hero-enter,
+      .animate-hero-enter-delay {
+        animation: none !important;
+      }
+      .hero-tilt-card {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
 
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Header Navigasi Sederhana -->
     <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/40">
@@ -197,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl lg:gap-12">
 
             <!-- Hero Copy -->
-            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg animate-hero-enter">
               <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">
                 CREATIVE DIGITAL AGENCY
               </span>
@@ -239,18 +284,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Hero Keyvisual -->
-            <div class="lg:col-span-6 relative">
-              <div class="rounded-xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANYQFBvH2qMmv-efY-P3RpTPK5qnRDxLV9DQC22QdBrhh0r9a4_Z36aJSlY7fBI7EMI9PITY9aPx55JGTx1MEKzxwgFAgps5vqODZcWimEzraNEZBXPa-0zhmR6-k8QZLQx7rJSHYF7PzQcIZRReaRXeoXCiZ8TqfP9C7wfV1h2PwD6WCZ_ly92amSeLdnev9Ke--LNhK3-STz8A-t02-rnmMLdk2jCarS4SFhwqmYFaTdu73TRYv_" alt="Keyvisual 3D arsitektural Designcub3 memadukan kubus kaca buram, bidang putih bersih, dan monolit biru navy" class="w-full aspect-[4/3] object-cover block" data-stitch-original-src="609f6ca9cc5ee723===../../images/hero_keyvisual.jpg">
-              </div>
-              <div class="mt-gutter-md md:mt-0 md:absolute md:bottom-6 md:left-6 bg-light-primary text-light-on-primary rounded-lg p-gutter-md md:p-gutter-lg max-w-xs border border-light-primary-container">
-                <div class="flex items-center gap-gutter-sm mb-gutter-xs">
-                  <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">deployed_code</span>
-                  <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">360° DIGITAL CRAFT</span>
+            <div class="lg:col-span-6 relative hero-tilt-stage animate-hero-enter-delay">
+              <div id="hero-tilt-card" class="hero-tilt-card relative flex items-center justify-center p-gutter-md md:p-gutter-lg">
+                <!-- Orbiting geometric accent ring -->
+                <div aria-hidden="true" class="animate-hero-orbit pointer-events-none absolute inset-4 rounded-full border border-dashed border-light-outline-variant/60">
+                  <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-light-primary"></span>
+                  <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-light-secondary-container border border-light-primary"></span>
                 </div>
-                <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
-                  Sinergi desain visual, teknologi web, dan strategi konten dalam satu tim terpadu.
-                </p>
+
+                <!-- Floating 3D Keyvisual -->
+                <div class="relative z-10 w-full max-w-lg mx-auto animate-hero-float">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUesXy7jK1jBsU3wQCvJkqpSoFDRPSM0vmBKcyqA-1zGPr1m-H8PcFkigSZ50QrmvTj0Ym3IJ9TpgfOaZY53OH3119RuVquUkTAm0YOAL-L3kF0IxAT0E4cScknksLZnl0K0enHOzHXs5itzDWeTOWqlCGbnhE23cQZcx6gHS9RqaSPUM0mA3DC7rk2Y5oZujQNGjmMIcFHl7h7ga_P9TeJsRMGUym_lslXf_gmsDAGu-eYKXaT_Nmdfs" alt="Keyvisual 3D Designcub3 menampilkan kubus Graphic Design, Website, dan Social Media bersama tim karakter kreatif" class="w-full aspect-square object-contain block">
+                </div>
               </div>
             </div>
 
@@ -263,19 +308,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-            <!-- Left Intro -->
-            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">LAYANAN INTI</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
-                Tiga Pilar Kreatif untuk Pertumbuhan Brand Anda
-              </h2>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Setiap layanan dirancang saling terhubung agar identitas merek Anda konsisten di setiap titik sentuh digital.
-              </p>
+            <!-- Left Intro + Services Hero Keyvisual -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">LAYANAN INTI</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                  Tiga Pilar Kreatif untuk Pertumbuhan Brand Anda
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Setiap layanan dirancang saling terhubung agar identitas merek Anda konsisten di setiap titik sentuh digital.
+                </p>
+              </div>
+
+              <div class="rounded-xl overflow-hidden bg-light-surface border border-light-outline-variant/40 p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGTCTiXSFtJ7GdQJVS24XDKmifveWR8MVoJIc0Jiravm0h-ODsdeY4_BpmXnm6_empvkslYSg7LwAJ1Dq23OZbAyg511jZNE8Uz8Mmd_1wFD1JGA6SAqXFRIoBoVPuyNHvUV8dkFWJoWEu75O4yFSiW6X3PcqjvUKcG3RBNvLCuXJ9rM3rWaPacvfWx88kl-iLuW1-gPb4C12dOc6jdUl7pjn_wF4H6Do3A8o_PZM7SbOxZ2_afU4n5zE" alt="Ilustrasi isometrik 3D studio Designcub3 yang menampilkan divisi Graphic Design, Social Media, dan Website Development" class="w-full aspect-square object-contain block">
+              </div>
             </div>
 
             <!-- Right 3 Core Services List -->
-            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
 
               <!-- Service 1: Graphic Design -->
               <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface border border-light-outline-variant/40">
@@ -367,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="#stories" data-category="graphic-design" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="portfolio-card group flex flex-col justify-between gap-gutter-md rounded-lg bg-light-surface border border-light-outline-variant/50 p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="aspect-[16/10] w-full overflow-hidden rounded-md bg-light-surface-container">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVOt0RfyNjFFVVIVSW5O0t7Npqw1Z_Rx1QZ4ivJunsDSk6GBavCApFvWrro-0SE9shdQefDgp-y6G2HCcgrGowjB7UR9AhZMzx0N9jpoAEU92aQwoPUSVDTY_E_TInb286OFkjvRCyoo8hwPVFQhLzLBiI-ERjJUE3gvJGAVfVtim5cx5DTQfFC5oV7REapatHp2AcWdpE3bDQo33donHgdmN-gWnUxQL33OZuNj6T9FNfeuzWg7BSi3fZhWFhhLyBVQ" alt="Identitas merek dan desain kemasan minimalis Aetheris Botanicals bernuansa putih dan biru navy" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105" data-stitch-original-src="e0ba2156cdd8e148===../../images/portfolio_graphic_design.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbPyy0wJdBdVuIRHe9H1vlI3o6i32wZ5zSJMvoXtRQkrGAJj9MDWHzEle2dbbRyqijL1hF8ogkqVH-ASvZzc5BOMP6xZtSRzHcxgGCQbFwpUJonqsE3rgwjdE75MC6rAZX5cLASnB0VhMqrfsd944f11VIip4Gt7_LIkoNjkydwbqNWuk0CctFcAzcfiymbALeHcSKM3j2-RTUGKrYQGVDYa78reTrrhqV8U9rZMVAvO9o_18eCRDRqMwolhEOeYUwHA" alt="Identitas merek dan desain kemasan minimalis Aetheris Botanicals bernuansa putih dan biru navy" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
                 </div>
                 <header class="flex items-start justify-between gap-gutter-md px-gutter-xs">
                   <div class="flex flex-col gap-gutter-xs">
@@ -388,7 +439,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="#stories" data-category="website-development" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="portfolio-card group flex flex-col justify-between gap-gutter-md rounded-lg bg-light-surface border border-light-outline-variant/50 p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="aspect-[16/10] w-full overflow-hidden rounded-md bg-light-surface-container">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCF0wbhph_jA4UMnTMIKUJN5-BTrIi7JjJTlAYqxLuknF6QOxFUFeaLVNGklFZJ7ENZGv2nhnjyIX8cHC0b5IkicP3e62-LZ2VKbN-LIHEGLJkQYSEns9LR26ORg6RY1AbaOkiCzTQp0hDK_hoc7qaDnEjzC78yHzzFZ-EOpxATVgaFvwj1r_2nHPjm_Mv1M6VLW49jr0vYKVxq2Q0IwltDuSWA540eowg7TZemMYMno0IvPXUlt0EMqrc" alt="Tampilan website dan portal aplikasi perusahaan Veloce Fintech pada layar laptop modern" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105" data-stitch-original-src="9dcf94131422b66f===../../images/portfolio_web_dev.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCF0wbhph_jA4UMnTMIKUJN5-BTrIi7JjJTlAYqxLuknF6QOxFUFeaLVNGklFZJ7ENZGv2nhnjyIX8cHC0b5IkicP3e62-LZ2VKbN-LIHEGLJkQYSEns9LR26ORg6RY1AbaOkiCzTQp0hDK_hoc7qaDnEjzC78yHzzFZ-EOpxATVgaFvwj1r_2nHPjm_Mv1M6VLW49jr0vYKVxq2Q0IwltDuSWA540eowg7TZemMYMno0IvPXUlt0EMqrc" alt="Tampilan website dan portal aplikasi perusahaan Veloce Fintech pada layar laptop modern" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
                 </div>
                 <header class="flex items-start justify-between gap-gutter-md px-gutter-xs">
                   <div class="flex flex-col gap-gutter-xs">
@@ -409,7 +460,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="#stories" data-category="social-media" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="portfolio-card group flex flex-col justify-between gap-gutter-md rounded-lg bg-light-surface border border-light-outline-variant/50 p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="aspect-[16/10] w-full overflow-hidden rounded-md bg-light-surface-container">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCR2xwkAL8VwYqtoWcYHfZC4U0CVyOoE6JO9k0ZyAO8MgjnLh-yrPEDRyRtCdnrcJYmUkwg4bzh49Djgx1RABwbcfehicLMXM0Km13XB1G33rqrhBTYxMWE7ds402keibYyMKeRxF8xo7CLK46HhK_4NTd3DSfAPGcMPUWlG8yKG0jh_5ffXrohglWtGJgei104H0qsUJDrnnnIExaohvl_B-vvfuCjBXo58H-Bx93FKJ2vxPKQzvqWhsDqWYloNf4" alt="Kampanye konten media sosial Kala Coffee Roasters dengan estetika biru navy dan putih bersih" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105" data-stitch-original-src="89cded0167c7235c===../../images/portfolio_social_media.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtE67skuBfu2khiivGXZnw0yh4SDrxZiJPD3govQBUNQ-u7c_Kubpc9JsWkT02WqRm-Qq7J8fXKG1y_kus7N4yJvCy-i9c8st_2YazLMifpjX0BPgowRvxPkmgwfQ3dYCdi3iif2PTho_FSPAUR7VZ5KGz646ct5zop0ZKL0dD45fs8o9yNsiDlLF3EuPK4zRPE8Qah0vzOgfsl_e8bvNFxCKcyzzzFR80U_3nX87x407pPH5K1G5D5XkrZfvVcCQ" alt="Kampanye konten media sosial Kala Coffee Roasters dengan estetika biru navy dan putih bersih" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
                 </div>
                 <header class="flex items-start justify-between gap-gutter-md px-gutter-xs">
                   <div class="flex flex-col gap-gutter-xs">
@@ -605,6 +656,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
         });
       });
+
+      var tiltCard = document.getElementById('hero-tilt-card');
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (tiltCard && !prefersReducedMotion) {
+        tiltCard.addEventListener('mousemove', function (e) {
+          var rect = tiltCard.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltCard.style.transform = 'rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg)';
+        });
+        tiltCard.addEventListener('mouseleave', function () {
+          tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
     })();
   </script>
 

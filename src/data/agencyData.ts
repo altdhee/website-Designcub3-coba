@@ -48,8 +48,13 @@ export interface SuccessStory {
 }
 
 export const HERO_KEYVISUAL = {
-  src: '/src/assets/images/hero_keyvisual_1797575601315.jpg',
-  alt: 'Keyvisual 3D arsitektural Designcub3 memadukan kubus kaca buram, bidang putih bersih, dan monolit biru navy',
+  src: '/src/assets/images/hero_3d_cubes_team_1797578122419.jpg',
+  alt: 'Keyvisual 3D Designcub3 menampilkan kubus Graphic Design, Website, dan Social Media bersama tim karakter kreatif',
+};
+
+export const SERVICES_KEYVISUAL = {
+  src: '/src/assets/images/services_isometric_studio_1797578121165.jpg',
+  alt: 'Ilustrasi isometrik 3D studio Designcub3 yang menampilkan divisi Graphic Design, Social Media, dan Website Development',
 };
 
 export const AGENCY_METRICS: AgencyMetric[] = [

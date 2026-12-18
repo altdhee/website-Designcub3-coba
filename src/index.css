@@ -49,6 +49,16 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    .animate-hero-float,
+    .animate-hero-orbit,
+    .animate-hero-enter,
+    .animate-hero-enter-delay {
+      animation: none !important;
+    }
+    .hero-tilt-card {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 }
 
@@ -63,6 +73,63 @@
   }
 }
 
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.015);
+  }
+}
+
+@keyframes heroOrbitSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-dc3-enter {
   animation: dc3-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-float {
+  animation: heroFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit {
+  animation: heroOrbitSlow 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-enter {
+  animation: heroFadeUp 650ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-hero-enter-delay {
+  animation: heroFadeUp 650ms cubic-bezier(0.2, 0, 0, 1) 140ms both;
+}
+
+.hero-tilt-stage {
+  perspective: 1000px;
+}
+
+.hero-tilt-card {
+  transition: transform 200ms ease-out;
+  transform-style: preserve-3d;
 }
